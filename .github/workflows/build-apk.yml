@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Temurin Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -89,6 +89,28 @@ jobs:
             exit 1
           fi
           echo "Temporary debug keystore is ready."
+
+      - name: Prepare Android SDK environment
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          echo "ANDROID_SDK_ROOT=${SDK_ROOT:-<unset>}"
+          if [ ! -f "app/google-services.json" ]; then
+            echo "::error::app/google-services.json is missing from the repository. Make sure it is pushed to GitHub (required for default_web_client_id)."
+            exit 1
+          fi
+          SDKMANAGER=""
+          if command -v sdkmanager >/dev/null 2>&1; then
+            SDKMANAGER="$(command -v sdkmanager)"
+          elif [ -n "$SDK_ROOT" ] && [ -x "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]; then
+            SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          fi
+          if [ -n "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+            "$SDKMANAGER" "platforms;android-37" "build-tools;36.0.0" || true
+          else
+            echo "::warning::sdkmanager not found; relying on preinstalled Android SDK."
+          fi
 
       - name: Build debug APK
         run: gradle :app:assembleDebug --stacktrace --no-daemon
