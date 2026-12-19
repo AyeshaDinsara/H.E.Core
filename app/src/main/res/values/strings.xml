@@ -1,0 +1,54 @@
+<resources>
+    <string name="app_name">HE Core</string>
+    <string name="brand_company_name">H.E. ENGINEERING</string>
+    <string name="brand_tagline">Waterproofing Showroom POS</string>
+    <string name="default_branch_name">Main Showroom</string>
+    <string name="default_branch_phone">+1 (555) 234-8910</string>
+    <string name="receipt_footer">Thank you for your business!</string>
+
+    <string name="nav_pos">POS</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="auth_title">HE Core POS</string>
+    <string name="auth_subtitle">Sign in to sync showroom inventory, invoices, and thermal receipts.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_sign_out">Sign Out</string>
+    <string name="auth_continue_guest">Continue as Guest (Fast Billing)</string>
+    <string name="auth_guest_note">Starts instantly with 5 waterproofing products stored on this device. No sign-in required.</string>
+    <string name="guest_mode_badge">GUEST • LOCAL</string>
+
+    <string name="pos_search_hint">Search product, SKU, or variant…</string>
+    <string name="pos_empty_title">No Products Yet</string>
+    <string name="pos_empty_message">Tap Seed Sample Data in Settings to load 5 waterproofing products right away.</string>
+    <string name="pos_open_settings">Go to Settings</string>
+    <string name="pos_complete_sale_print">Complete Sale &amp; Print</string>
+    <string name="pos_view_cart">View Cart</string>
+    <string name="pos_cart_title">Current Bill</string>
+    <string name="pos_clear_cart">Clear</string>
+    <string name="pos_customer_name">Customer Name (Optional)</string>
+    <string name="pos_customer_phone">Customer Phone (Optional)</string>
+    <string name="pos_discount_label">Discount Amount</string>
+    <string name="pos_payment_method">Payment Method</string>
+
+    <string name="history_title">Sales History</string>
+    <string name="history_empty_title">No Invoices Recorded</string>
+    <string name="history_empty_message">Completed sales will appear here for quick lookup and reprinting.</string>
+    <string name="history_reprint">Reprint Receipt</string>
+    <string name="history_close">Close</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_printer_section">Bluetooth Thermal Printer</string>
+    <string name="settings_paper_width">Paper Width</string>
+    <string name="settings_scan_devices">Scan Paired Devices</string>
+    <string name="settings_test_print">Test Print</string>
+    <string name="settings_branch_section">Receipt Header &amp; Branch</string>
+    <string name="settings_branch_name">Branch Name</string>
+    <string name="settings_branch_phone">Branch Phone</string>
+    <string name="settings_save_branch">Save Branch Info</string>
+    <string name="settings_data_section">Database &amp; Sample Data</string>
+    <string name="settings_seed_data">Seed Sample Data</string>
+    <string name="settings_grant_bluetooth">Grant Bluetooth Permission</string>
+    <string name="settings_account_section">Account</string>
+    <string name="settings_permission_hint">Allow Nearby Devices permission to list paired Bluetooth thermal printers.</string>
+</resources>

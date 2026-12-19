@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Waterproofing showroom product synced between HE Core Android POS and web app.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the authenticated showroom owner/operator."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the waterproofing product."
+        },
+        "category": {
+          "type": "string",
+          "description": "Product category (e.g., Sealants, Coatings, Membranes, Primers, Repair)."
+        },
+        "variant": {
+          "type": "string",
+          "description": "Pack size or variant label (e.g., 1L, 4L, 1m x 10m Roll)."
+        },
+        "sku": {
+          "type": "string",
+          "description": "Unique stock keeping unit code."
+        },
+        "unitPrice": {
+          "type": "number",
+          "description": "Unit selling price."
+        },
+        "stockQty": {
+          "type": "integer",
+          "description": "Live available inventory count."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "name", "category", "variant", "sku", "unitPrice", "stockQty", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Completed POS sales invoice with embedded bounded line items.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the authenticated showroom owner/operator."
+        },
+        "invoiceNo": {
+          "type": "string",
+          "description": "Formatted showroom invoice number (e.g., HE-20261218-1042)."
+        },
+        "branchName": {
+          "type": "string",
+          "description": "Issuing H.E. Engineering branch name."
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Optional customer full name or company."
+        },
+        "customerPhone": {
+          "type": "string",
+          "description": "Optional customer contact number."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of sold line items (1 to 100 entries)."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Sum of line item totals before discount."
+        },
+        "discount": {
+          "type": "number",
+          "description": "Applied invoice discount amount."
+        },
+        "total": {
+          "type": "number",
+          "description": "Final net payable total after discount."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Cash", "Card", "Bank Transfer"],
+          "description": "Selected settlement payment method."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "invoiceNo", "branchName", "items", "subtotal", "discount", "total", "paymentMethod", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Showroom waterproofing product catalog and live stock quantities."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Immutable completed POS sales invoices for history and thermal reprinting."
+    }
+  }
+}
